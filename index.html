@@ -43,7 +43,7 @@
     main {
       width: min(100%, 60rem);
       margin: auto;
-      padding: 5rem 0 6rem;
+      padding: 2.5rem 0 3rem;
     }
 
     h1 {
@@ -120,6 +120,97 @@
     }
 
     footer p { margin: 0; }
+
+    .desk {
+      width: min(100%, 28rem);
+      margin-top: 2rem;
+    }
+
+    .desk-objects {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+      border-bottom: 1px solid #7d8b962b;
+    }
+
+    .desk-object {
+      position: relative;
+      display: grid;
+      justify-items: center;
+      gap: 0.6rem;
+      padding: 0.5rem 0 1rem;
+      border: 0;
+      background: transparent;
+      color: #a8aaa8;
+      font: inherit;
+      font-size: 0.875rem;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .desk-object::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      width: 1.5rem;
+      height: 1px;
+      background: #ffd08c;
+      opacity: 0;
+      transition: width 250ms, opacity 250ms;
+    }
+
+    .desk-object svg {
+      display: block;
+      width: 6.25rem;
+      max-width: 100%;
+      height: auto;
+      overflow: visible;
+      filter: drop-shadow(0 8px 8px #0007);
+      transition: transform 300ms ease, filter 300ms ease;
+    }
+
+    .desk-object:is(:hover, :focus-visible, [aria-pressed="true"]) {
+      color: #f1dfc2;
+    }
+
+    .desk-object:is(:hover, :focus-visible, [aria-pressed="true"]) svg {
+      transform: translateY(-5px) rotate(-3deg);
+      filter: drop-shadow(0 5px 14px #8dbea623);
+    }
+
+    .desk-object:is(:hover, :focus-visible, [aria-pressed="true"])::after {
+      width: 2.5rem;
+      opacity: 1;
+    }
+
+    .desk-object:focus-visible { outline: 1px dashed #ffc163; outline-offset: 5px; }
+    .desk-note {
+      min-height: 3em;
+      margin: 1rem 0 0;
+      color: #999c9e;
+      font-size: 0.875rem;
+      line-height: 1.6;
+    }
+
+    .design-handles { transform-origin: 50px 39px; }
+    .code-lines { stroke-dasharray: 60; stroke-dashoffset: 0; }
+    .orbit-ring { transform-origin: 50px 38px; }
+    .orbit-moon { transform-origin: 50px 38px; }
+    .desk-object:is(:hover, :focus-visible, [aria-pressed="true"]) .design-handles {
+      animation: nudge-handles 3s ease-in-out infinite;
+    }
+    .desk-object:is(:hover, :focus-visible, [aria-pressed="true"]) .code-lines {
+      animation: write-code 2.8s steps(12) infinite;
+    }
+    .desk-object:is(:hover, :focus-visible, [aria-pressed="true"]) .orbit-ring {
+      animation: orbit-turn 8s linear infinite;
+    }
+    .desk-object:is(:hover, :focus-visible, [aria-pressed="true"]) .orbit-moon {
+      animation: orbit-turn 4s linear infinite reverse;
+    }
+    @keyframes nudge-handles { 50% { transform: rotate(12deg); } }
+    @keyframes write-code { 0%, 10% { stroke-dashoffset: 60; } 65%, 100% { stroke-dashoffset: 0; } }
+    @keyframes orbit-turn { to { transform: rotate(360deg); } }
 
     .coffee-corner {
       position: fixed;
@@ -419,6 +510,11 @@
         line-height: 1.7;
       }
 
+      .desk { margin-top: 2rem; }
+      .desk-objects { gap: 0.75rem; }
+      .desk-object { gap: 0.5rem; }
+      .desk-note { min-height: 3.2em; }
+
       footer {
         display: grid;
         grid-template-columns: minmax(0, 1fr) auto;
@@ -441,6 +537,9 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
+      .desk-object svg, .desk-object::after { transition: none; }
+      .desk-object:is(:hover, :focus-visible, [aria-pressed="true"]) svg { transform: none; }
+      .desk-object:is(:hover, :focus-visible, [aria-pressed="true"]) :is(.design-handles, .code-lines, .orbit-ring, .orbit-moon) { animation: none; }
       .neon { transform: none; transition: none; }
       .coffee-corner, .coffee-corner:is(:hover, :focus-visible, [aria-pressed="true"]) { transform: none; transition: none; }
       .coffee-corner::after { transition: none; }
@@ -458,6 +557,49 @@
       <h1><button class="neon" type="button" aria-pressed="true" aria-label="neon hello, switch light off" title="click to switch the neon on or off">what’s up</button></h1>
       <p class="hello">i’m darsh.</p>
       <p class="aside">you found me.<br>i like to build things that are nice.</p>
+      <section class="desk" aria-label="a few things i'm into">
+        <div class="desk-objects">
+          <button class="desk-object" type="button" aria-pressed="false" aria-describedby="desk-note" data-note="design. moving it one pixel to the left. again.">
+            <svg viewBox="0 0 100 80" fill="none" aria-hidden="true">
+              <path d="m15 12 66 4-4 54-66-4z" fill="#14232d" stroke="#73919d"/>
+              <path d="m22 21 49 3m-50 8 18 1m-19 7 10 1" stroke="#42616e"/>
+              <g class="design-handles">
+                <path d="M24 54 35 29m30 23 11-25" stroke="#9ebccc" stroke-width="1"/>
+                <path d="M24 54C35 29 65 52 76 27" stroke="#ebc48c" stroke-width="2.5"/>
+                <circle cx="35" cy="29" r="2.5" fill="#a7c9dd"/><circle cx="65" cy="52" r="2.5" fill="#a7c9dd"/>
+                <path d="M21 51h6v6h-6zm52-27h6v6h-6z" fill="#16232d" stroke="#e8d5b3"/>
+              </g>
+              <path d="m65 61 4-15 10 12-6-1-3 5z" fill="#d3d9ce" stroke="#14232d"/>
+            </svg>
+            <span>design</span>
+          </button>
+          <button class="desk-object" type="button" aria-pressed="false" aria-describedby="desk-note" data-note="code. turning coffee into things that work.">
+            <svg viewBox="0 0 100 80" fill="none" aria-hidden="true">
+              <path d="M19 10h62l4 47H15z" fill="#a4a899" stroke="#d1cdb5"/>
+              <path d="M23 15h54l2 34H21z" fill="#0c2020" stroke="#535e56" stroke-width="2"/>
+              <path d="m27 24 4 3-4 3" stroke="#d6c286" stroke-width="1.5"/>
+              <g class="code-lines" stroke="#a5c7a0" stroke-width="1.5"><path d="M37 26h24m-24 6h14m-14 6h30"/></g>
+              <path d="M24 19h50m-50 4h50m-50 4h50m-50 4h50m-50 4h50m-50 4h50m-50 4h50" stroke="#a8e6b1" stroke-opacity=".06"/>
+              <path d="M39 58v5h22v-5m-32 6h42l7 7H22z" fill="#818d82" stroke="#a9b29d"/>
+              <path d="M28 68h44m-30-3h16" stroke="#344640"/>
+              <circle cx="75" cy="53" r="1.5" fill="#c4e6a0"/>
+            </svg>
+            <span>code</span>
+          </button>
+          <button class="desk-object" type="button" aria-pressed="false" aria-describedby="desk-note" data-note="curiosity. seeing what happens if…">
+            <svg viewBox="0 0 100 80" fill="none" aria-hidden="true">
+              <path d="M27 70h46m-23-8v8" stroke="#71878e"/>
+              <circle cx="50" cy="38" r="27" stroke="#627c8d"/>
+              <g class="orbit-ring" stroke="#95b9c9"><ellipse cx="50" cy="38" rx="34" ry="11" transform="rotate(-30 50 38)"/><ellipse cx="50" cy="38" rx="12" ry="28" transform="rotate(-30 50 38)"/></g>
+              <circle cx="50" cy="38" r="10" fill="#b88e55" stroke="#f1c994"/>
+              <path d="M44 35c2-4 6-5 10-3" stroke="#f5dbad" stroke-linecap="round"/>
+              <g class="orbit-moon"><circle cx="24" cy="49" r="4" fill="#b6d9df"/><circle cx="75" cy="21" r="2" fill="#e4c487"/></g>
+            </svg>
+            <span>curiosity</span>
+          </button>
+        </div>
+        <p class="desk-note" id="desk-note" role="status">a few things i’m into. pick one.</p>
+      </section>
     </main>
     <footer>
       <p>more soon. probably.</p>
@@ -520,6 +662,25 @@
     });
 
     const coffeeCorner = document.querySelector('.coffee-corner');
+
+    const deskObjects = document.querySelectorAll('.desk-object');
+    const deskNote = document.querySelector('.desk-note');
+    const defaultDeskNote = deskNote.textContent;
+
+    deskObjects.forEach((object) => {
+      object.addEventListener('click', () => {
+        const wasSelected = object.getAttribute('aria-pressed') === 'true';
+        deskObjects.forEach((item) => item.setAttribute('aria-pressed', 'false'));
+        object.setAttribute('aria-pressed', String(!wasSelected));
+        deskNote.textContent = wasSelected ? defaultDeskNote : object.dataset.note;
+      });
+      object.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+          deskObjects.forEach((item) => item.setAttribute('aria-pressed', 'false'));
+          deskNote.textContent = defaultDeskNote;
+        }
+      });
+    });
 
     coffeeCorner.addEventListener('click', () => {
       const isPinned = coffeeCorner.getAttribute('aria-pressed') === 'true';
