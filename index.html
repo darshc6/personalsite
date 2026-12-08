@@ -121,91 +121,68 @@
 
     footer p { margin: 0; }
 
+    .page { position: relative; }
+
     .desk {
-      width: min(100%, 28rem);
-      margin-top: 2rem;
+      position: absolute;
+      right: clamp(1.5rem, 5vw, 4.5rem);
+      top: clamp(6rem, 15vh, 10rem);
+      width: clamp(12rem, 27vw, 23rem);
+      height: clamp(14rem, 35vh, 19rem);
     }
 
-    .desk-objects {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1.5rem;
-      border-bottom: 1px solid #7d8b962b;
-    }
+    .desk-objects { position: relative; height: 100%; }
 
     .desk-object {
-      position: relative;
-      display: grid;
-      justify-items: center;
-      gap: 0.6rem;
-      padding: 0.5rem 0 1rem;
+      position: absolute;
+      width: clamp(4.5rem, 8vw, 6.5rem);
+      padding: 0;
       border: 0;
       background: transparent;
-      color: #a8aaa8;
-      font: inherit;
-      font-size: 0.875rem;
       cursor: pointer;
+      transform: translate3d(var(--dodge-x, 0px), var(--dodge-y, 0px), 0) rotate(var(--dodge-turn, 0deg));
+      transition: transform 400ms cubic-bezier(.2,.8,.2,1);
       -webkit-tap-highlight-color: transparent;
     }
 
-    .desk-object::after {
-      content: '';
-      position: absolute;
-      bottom: -1px;
-      width: 1.5rem;
-      height: 1px;
-      background: #ffd08c;
-      opacity: 0;
-      transition: width 250ms, opacity 250ms;
-    }
+    .desk-object:nth-child(1) { left: 20%; top: 10%; --drift: 7s; --delay: -2s; }
+    .desk-object:nth-child(2) { right: 6%; top: 40%; --drift: 9s; --delay: -5s; }
+    .desk-object:nth-child(3) { left: 6%; bottom: 4%; --drift: 8s; --delay: -1s; }
 
     .desk-object svg {
       display: block;
-      width: 6.25rem;
-      max-width: 100%;
+      width: 100%;
       height: auto;
       overflow: visible;
       filter: drop-shadow(0 8px 8px #0007);
-      transition: transform 300ms ease, filter 300ms ease;
+      animation: object-drift var(--drift) var(--delay) ease-in-out infinite;
+      transition: filter 300ms ease;
     }
 
-    .desk-object:is(:hover, :focus-visible, [aria-pressed="true"]) {
-      color: #f1dfc2;
+    .desk-object:is(:hover, :focus-visible, [aria-pressed="true"], .is-near) svg {
+      filter: drop-shadow(0 5px 15px #8dbea64d);
     }
 
-    .desk-object:is(:hover, :focus-visible, [aria-pressed="true"]) svg {
-      transform: translateY(-5px) rotate(-3deg);
-      filter: drop-shadow(0 5px 14px #8dbea623);
-    }
-
-    .desk-object:is(:hover, :focus-visible, [aria-pressed="true"])::after {
-      width: 2.5rem;
-      opacity: 1;
-    }
-
-    .desk-object:focus-visible { outline: 1px dashed #ffc163; outline-offset: 5px; }
-    .desk-note {
-      min-height: 3em;
-      margin: 1rem 0 0;
-      color: #999c9e;
-      font-size: 0.875rem;
-      line-height: 1.6;
+    .desk-object:focus-visible { outline: 1px dashed #ffc163; outline-offset: 5px; border-radius: 1rem; }
+    @keyframes object-drift {
+      0%, 100% { transform: translate(0, 0) rotate(-5deg); }
+      50% { transform: translate(5px, -9px) rotate(5deg); }
     }
 
     .design-handles { transform-origin: 50px 39px; }
     .code-lines { stroke-dasharray: 60; stroke-dashoffset: 0; }
     .orbit-ring { transform-origin: 50px 38px; }
     .orbit-moon { transform-origin: 50px 38px; }
-    .desk-object:is(:hover, :focus-visible, [aria-pressed="true"]) .design-handles {
+    .desk-object:is(:hover, :focus-visible, [aria-pressed="true"], .is-near) .design-handles {
       animation: nudge-handles 3s ease-in-out infinite;
     }
-    .desk-object:is(:hover, :focus-visible, [aria-pressed="true"]) .code-lines {
+    .desk-object:is(:hover, :focus-visible, [aria-pressed="true"], .is-near) .code-lines {
       animation: write-code 2.8s steps(12) infinite;
     }
-    .desk-object:is(:hover, :focus-visible, [aria-pressed="true"]) .orbit-ring {
+    .desk-object:is(:hover, :focus-visible, [aria-pressed="true"], .is-near) .orbit-ring {
       animation: orbit-turn 8s linear infinite;
     }
-    .desk-object:is(:hover, :focus-visible, [aria-pressed="true"]) .orbit-moon {
+    .desk-object:is(:hover, :focus-visible, [aria-pressed="true"], .is-near) .orbit-moon {
       animation: orbit-turn 4s linear infinite reverse;
     }
     @keyframes nudge-handles { 50% { transform: rotate(12deg); } }
@@ -510,10 +487,18 @@
         line-height: 1.7;
       }
 
-      .desk { margin-top: 2rem; }
-      .desk-objects { gap: 0.75rem; }
-      .desk-object { gap: 0.5rem; }
-      .desk-note { min-height: 3.2em; }
+      .desk {
+        position: relative;
+        top: auto;
+        right: auto;
+        width: min(100%, 18rem);
+        height: 9rem;
+        margin: 1.5rem 0 0 auto;
+      }
+      .desk-object { width: 5rem; }
+      .desk-object:nth-child(1) { left: 2%; top: 22%; }
+      .desk-object:nth-child(2) { left: 38%; right: auto; top: 0; }
+      .desk-object:nth-child(3) { left: auto; right: 2%; bottom: 0; }
 
       footer {
         display: grid;
@@ -537,9 +522,8 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .desk-object svg, .desk-object::after { transition: none; }
-      .desk-object:is(:hover, :focus-visible, [aria-pressed="true"]) svg { transform: none; }
-      .desk-object:is(:hover, :focus-visible, [aria-pressed="true"]) :is(.design-handles, .code-lines, .orbit-ring, .orbit-moon) { animation: none; }
+      .desk-object, .desk-object svg { animation: none; transition: none; transform: none; }
+      .desk-object:is(:hover, :focus-visible, [aria-pressed="true"], .is-near) :is(.design-handles, .code-lines, .orbit-ring, .orbit-moon) { animation: none; }
       .neon { transform: none; transition: none; }
       .coffee-corner, .coffee-corner:is(:hover, :focus-visible, [aria-pressed="true"]) { transform: none; transition: none; }
       .coffee-corner::after { transition: none; }
@@ -559,7 +543,7 @@
       <p class="aside">you found me.<br>i like to build things that are nice.</p>
       <section class="desk" aria-label="a few things i'm into">
         <div class="desk-objects">
-          <button class="desk-object" type="button" aria-pressed="false" aria-describedby="desk-note" data-note="design. moving it one pixel to the left. again.">
+          <button class="desk-object" type="button" aria-pressed="false" aria-label="animate the design drawing">
             <svg viewBox="0 0 100 80" fill="none" aria-hidden="true">
               <path d="m15 12 66 4-4 54-66-4z" fill="#14232d" stroke="#73919d"/>
               <path d="m22 21 49 3m-50 8 18 1m-19 7 10 1" stroke="#42616e"/>
@@ -571,9 +555,8 @@
               </g>
               <path d="m65 61 4-15 10 12-6-1-3 5z" fill="#d3d9ce" stroke="#14232d"/>
             </svg>
-            <span>design</span>
           </button>
-          <button class="desk-object" type="button" aria-pressed="false" aria-describedby="desk-note" data-note="code. turning coffee into things that work.">
+          <button class="desk-object" type="button" aria-pressed="false" aria-label="animate the computer">
             <svg viewBox="0 0 100 80" fill="none" aria-hidden="true">
               <path d="M19 10h62l4 47H15z" fill="#a4a899" stroke="#d1cdb5"/>
               <path d="M23 15h54l2 34H21z" fill="#0c2020" stroke="#535e56" stroke-width="2"/>
@@ -584,9 +567,8 @@
               <path d="M28 68h44m-30-3h16" stroke="#344640"/>
               <circle cx="75" cy="53" r="1.5" fill="#c4e6a0"/>
             </svg>
-            <span>code</span>
           </button>
-          <button class="desk-object" type="button" aria-pressed="false" aria-describedby="desk-note" data-note="curiosity. seeing what happens if…">
+          <button class="desk-object" type="button" aria-pressed="false" aria-label="animate the orbital toy">
             <svg viewBox="0 0 100 80" fill="none" aria-hidden="true">
               <path d="M27 70h46m-23-8v8" stroke="#71878e"/>
               <circle cx="50" cy="38" r="27" stroke="#627c8d"/>
@@ -595,10 +577,8 @@
               <path d="M44 35c2-4 6-5 10-3" stroke="#f5dbad" stroke-linecap="round"/>
               <g class="orbit-moon"><circle cx="24" cy="49" r="4" fill="#b6d9df"/><circle cx="75" cy="21" r="2" fill="#e4c487"/></g>
             </svg>
-            <span>curiosity</span>
           </button>
         </div>
-        <p class="desk-note" id="desk-note" role="status">a few things i’m into. pick one.</p>
       </section>
     </main>
     <footer>
@@ -664,20 +644,48 @@
     const coffeeCorner = document.querySelector('.coffee-corner');
 
     const deskObjects = document.querySelectorAll('.desk-object');
-    const deskNote = document.querySelector('.desk-note');
-    const defaultDeskNote = deskNote.textContent;
+    const floatingField = document.querySelector('.desk-objects');
+
+    function resetFloatingObjects() {
+      deskObjects.forEach((object) => {
+        object.style.removeProperty('--dodge-x');
+        object.style.removeProperty('--dodge-y');
+        object.style.removeProperty('--dodge-turn');
+        object.classList.remove('is-near');
+      });
+    }
+
+    document.addEventListener('pointermove', (event) => {
+      if (event.pointerType === 'touch' || reducedMotion.matches) return;
+      const field = floatingField.getBoundingClientRect();
+      deskObjects.forEach((object) => {
+        const dx = field.left + object.offsetLeft + object.offsetWidth / 2 - event.clientX;
+        const dy = field.top + object.offsetTop + object.offsetHeight / 2 - event.clientY;
+        const distance = Math.hypot(dx, dy);
+        const strength = Math.max(0, 1 - distance / 145);
+        const push = 64 * strength;
+        const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+        const x = clamp(dx / (distance || 1) * push, -object.offsetLeft + 8, field.width - object.offsetLeft - object.offsetWidth - 8);
+        const y = clamp(dy / (distance || 1) * push, -object.offsetTop + 12, field.height - object.offsetTop - object.offsetHeight - 8);
+        object.style.setProperty('--dodge-x', `${x}px`);
+        object.style.setProperty('--dodge-y', `${y}px`);
+        object.style.setProperty('--dodge-turn', `${dx < 0 ? -strength * 14 : strength * 14}deg`);
+        object.classList.toggle('is-near', strength > 0.15);
+      });
+    });
+    document.documentElement.addEventListener('pointerleave', resetFloatingObjects);
+    reducedMotion.addEventListener('change', resetFloatingObjects);
 
     deskObjects.forEach((object) => {
       object.addEventListener('click', () => {
         const wasSelected = object.getAttribute('aria-pressed') === 'true';
         deskObjects.forEach((item) => item.setAttribute('aria-pressed', 'false'));
         object.setAttribute('aria-pressed', String(!wasSelected));
-        deskNote.textContent = wasSelected ? defaultDeskNote : object.dataset.note;
       });
       object.addEventListener('keydown', (event) => {
         if (event.key === 'Escape') {
           deskObjects.forEach((item) => item.setAttribute('aria-pressed', 'false'));
-          deskNote.textContent = defaultDeskNote;
+          resetFloatingObjects();
         }
       });
     });
