@@ -133,7 +133,68 @@
     .press-link:hover { color: #ffe5ad; text-decoration: underline; }
     .press-link:focus-visible { outline: 1px dashed #ffc163; outline-offset: 5px; }
 
-    .page { position: relative; }
+    .page { position: relative; isolation: isolate; }
+    .skyline {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: min(78vw, 80rem);
+      pointer-events: none;
+      z-index: -1;
+      mask-image: linear-gradient(90deg, transparent, black 42%);
+    }
+    .page::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: .048;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.77' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' d='M0 0h170v170H0z'/%3E%3C/svg%3E");
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .neon.starting { animation: warm-up 1.15s ease-out; }
+      @keyframes warm-up {
+        0%, 26%, 52% { opacity: .34; }
+        18%, 43%, 100% { opacity: 1; }
+      }
+    }
+    .terminal {
+      width: min(29rem, 92vw);
+      padding: 1.1rem;
+      color: #b3e4bc;
+      background: repeating-linear-gradient(0deg, #0002 0 1px, transparent 1px 4px), #0b1c19;
+      border: .5rem solid #979988;
+      border-radius: 1.2rem;
+      box-shadow: inset 0 0 2rem #000b, 0 0 0 2px #424844, 0 2rem 5rem #000b;
+      text-shadow: 0 0 7px #81ff983d;
+      font: 1rem/1.5 'Courier New', monospace;
+    }
+    .terminal::backdrop { background: #050711ba; }
+    .terminal header, .terminal form { display: flex; align-items: center; gap: .6rem; }
+    .terminal header { justify-content: space-between; color: #b6cbb9; font-size: .85rem; }
+    .terminal button, .terminal input {
+      background: transparent; border: none; color: inherit; font: inherit;
+    }
+    .terminal button { padding: .5rem; cursor: pointer; }
+    .terminal input { min-width: 0; flex: 1; outline: none; }
+    .terminal form { border-bottom: 1px solid #a5dbaa44; }
+    .terminal form:focus-within { border-color: #acd5ac; }
+    .terminal pre {
+      height: min(12rem, 36svh);
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      overflow-y: auto;
+      font: inherit;
+    }
+    .coffee-scene::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 25% 25%, var(--lamp-light), transparent 63%);
+    }
+    @media (max-width: 40rem) {
+      .skyline { width: 100%; opacity: .7; }
+    }
 
     .desk {
       position: absolute;
@@ -153,7 +214,7 @@
       background: transparent;
       cursor: pointer;
       transform: translate3d(var(--dodge-x, 0px), var(--dodge-y, 0px), 0) rotate(var(--dodge-turn, 0deg));
-      transition: transform 400ms cubic-bezier(.2,.8,.2,1);
+      transition: transform 650ms cubic-bezier(.18,1.48,.36,1);
       -webkit-tap-highlight-color: transparent;
     }
 
@@ -548,6 +609,27 @@
 </head>
 <body>
   <div class="page">
+    <svg class="skyline" viewBox="0 0 1000 270" aria-hidden="true">
+      <defs>
+        <linearGradient id="sunset" x2="0" y2="1">
+          <stop stop-color="#ffd696"/><stop offset="1" stop-color="#e36d3e"/>
+        </linearGradient>
+        <radialGradient id="afterglow">
+          <stop stop-color="#fe9136" stop-opacity=".22"/><stop offset="1" stop-color="#e06729" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="grid-light" x2="0" y2="1">
+          <stop stop-color="#6eb0bc" stop-opacity=".38"/><stop offset="1" stop-color="#397088" stop-opacity=".04"/>
+        </linearGradient>
+        <clipPath id="sun-bands"><path d="M0 0H1000V92H0zM0 94H1000v10H0zM0 107H1000v8H0zM0 119H1000v6H0zM0 130H1000v4H0zM0 140H1000v3H0z"/></clipPath>
+      </defs>
+      <ellipse cx="568" cy="128" rx="300" ry="128" fill="url(#afterglow)"/>
+      <circle cx="568" cy="111" r="62" fill="url(#sunset)" clip-path="url(#sun-bands)" opacity=".85"/>
+      <path fill="#171c2a" stroke="#ab785c" stroke-opacity=".45" d="M0 164L214 113 253 127 346 88 430 132 461 124 555 154 620 132 654 136 735 92 788 120 915 72 1000 128V165Z"/>
+      <path fill="#0b121e" stroke="#517886" stroke-opacity=".6" d="M0 164L110 125 155 136 241 94 313 130 367 118 425 147 474 142 553 164 653 148 730 112 765 128 850 104 1000 144V165Z"/>
+      <path fill="none" stroke="#537c89" stroke-opacity=".34" d="M155 136L228 164 241 94 268 141 313 130 342 164 367 118 392 164 425 147 450 164 474 142 495 164M653 148L674 164 730 112 713 164 765 128 756 164 850 104M0 147L155 150 242 124 313 148 367 139 425 157 474 154 518 164M605 164L696 149 730 136 765 147 820 135 1000 158"/>
+      <path fill="none" stroke="url(#grid-light)" d="M0 165H1000M0 169H1000M0 176H1000M0 187H1000M0 204H1000M0 230H1000M0 268H1000
+        M320 165L-430 270M360 165L-260 270M400 165L-90 270M440 165L80 270M480 165L250 270M520 165L420 270M560 165L590 270M600 165L760 270M640 165L930 270M680 165L1100 270M720 165L1270 270M760 165L1440 270M800 165L1610 270M840 165L1780 270M880 165L1950 270M920 165L2120 270M960 165L2290 270"/>
+    </svg>
     <header>darsh chohan</header>
     <main>
       <h1><button class="neon" type="button" aria-pressed="true" aria-label="neon hello, switch light off" title="click to switch the neon on or off">what’s up</button></h1>
@@ -568,7 +650,7 @@
               <path d="m65 61 4-15 10 12-6-1-3 5z" fill="#d3d9ce" stroke="#14232d"/>
             </svg>
           </button>
-          <button class="desk-object" type="button" aria-pressed="false" aria-label="animate the computer">
+          <button class="desk-object" type="button" aria-label="open terminal" aria-haspopup="dialog" aria-controls="terminal">
             <svg viewBox="0 0 100 80" fill="none" aria-hidden="true">
               <path d="M19 10h62l4 47H15z" fill="#a4a899" stroke="#d1cdb5"/>
               <path d="M23 15h54l2 34H21z" fill="#0c2020" stroke="#535e56" stroke-width="2"/>
@@ -607,6 +689,15 @@
       </button>
     </footer>
   </div>
+  <dialog id="terminal" class="terminal" aria-label="darsh’s terminal">
+    <header>dc/os 1.0<button type="button" aria-label="close terminal">[x]</button></header>
+    <pre role="log" aria-live="polite"></pre>
+    <form>
+      <span aria-hidden="true">~ $</span>
+      <input aria-label="command" maxlength="64" autocomplete="off" autocapitalize="off" spellcheck="false" autofocus>
+      <button type="submit">run</button>
+    </form>
+  </dialog>
   <script>
     const neon = document.querySelector('.neon');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -656,6 +747,56 @@
     const coffeeCorner = document.querySelector('.coffee-corner');
 
     const deskObjects = document.querySelectorAll('.desk-object');
+    const toys = document.querySelectorAll('.desk-object[aria-pressed]');
+    const computer = document.querySelector('[aria-controls="terminal"]');
+    const terminal = document.querySelector('#terminal');
+    const historyLog = terminal.querySelector('pre');
+    const command = terminal.querySelector('input');
+    const welcome = 'connected to darsh’s room.\ntype help to look around.';
+
+    function lightCafe() {
+      const hour = new Date().getHours();
+      const daylight = hour >= 7 && hour < 17;
+      coffeeCorner.style.setProperty('--lamp-light', daylight ? '#fff2bd33' : '#ffaf4566');
+    }
+    lightCafe();
+    setInterval(lightCafe, 60000);
+    neon.classList.add('starting');
+    neon.addEventListener('animationend', () => neon.classList.remove('starting'), { once: true });
+
+    computer.addEventListener('click', () => {
+      historyLog.textContent = welcome;
+      command.value = '';
+      terminal.showModal();
+    });
+    terminal.querySelector('header button').addEventListener('click', () => terminal.close());
+    terminal.querySelector('form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const input = command.value.trim().toLowerCase();
+      command.value = '';
+      command.focus();
+      if (!input) return;
+      let reply;
+      switch (input) {
+        case 'help': reply = 'whoami  neon  coffee  time  clear  exit'; break;
+        case 'whoami': reply = 'darsh chohan. still moving it one pixel to the left.'; break;
+        case 'neon':
+          neon.click();
+          reply = neon.getAttribute('aria-pressed') === 'true' ? 'lights on.' : 'lights out.';
+          break;
+        case 'coffee':
+          coffeeCorner.setAttribute('aria-pressed', 'true');
+          reply = 'one espresso. pick it up in the corner.';
+          break;
+        case 'time': reply = new Date().toLocaleTimeString().toLowerCase(); break;
+        case 'clear': historyLog.textContent = ''; return;
+        case 'exit': terminal.close(); return;
+        case 'hello': reply = 'what’s up'; break;
+        default: reply = 'try help. i only know a few words.';
+      }
+      historyLog.textContent = (historyLog.textContent + '\n~ $ ' + input + '\n' + reply).slice(-4000);
+      historyLog.scrollTop = historyLog.scrollHeight;
+    });
     const floatingField = document.querySelector('.desk-objects');
 
     function resetFloatingObjects() {
@@ -675,7 +816,7 @@
         const dy = field.top + object.offsetTop + object.offsetHeight / 2 - event.clientY;
         const distance = Math.hypot(dx, dy);
         const strength = Math.max(0, 1 - distance / 145);
-        const push = 64 * strength;
+        const push = (object === computer ? 18 : 48) * strength;
         const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
         const x = clamp(dx / (distance || 1) * push, -object.offsetLeft + 8, field.width - object.offsetLeft - object.offsetWidth - 8);
         const y = clamp(dy / (distance || 1) * push, -object.offsetTop + 12, field.height - object.offsetTop - object.offsetHeight - 8);
@@ -688,15 +829,15 @@
     document.documentElement.addEventListener('pointerleave', resetFloatingObjects);
     reducedMotion.addEventListener('change', resetFloatingObjects);
 
-    deskObjects.forEach((object) => {
+    toys.forEach((object) => {
       object.addEventListener('click', () => {
         const wasSelected = object.getAttribute('aria-pressed') === 'true';
-        deskObjects.forEach((item) => item.setAttribute('aria-pressed', 'false'));
+        toys.forEach((item) => item.setAttribute('aria-pressed', 'false'));
         object.setAttribute('aria-pressed', String(!wasSelected));
       });
       object.addEventListener('keydown', (event) => {
         if (event.key === 'Escape') {
-          deskObjects.forEach((item) => item.setAttribute('aria-pressed', 'false'));
+          toys.forEach((item) => item.setAttribute('aria-pressed', 'false'));
           resetFloatingObjects();
         }
       });
