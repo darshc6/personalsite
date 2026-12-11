@@ -237,6 +237,30 @@
     }
 
     .desk-object:focus-visible { outline: 1px dashed #ffc163; outline-offset: 5px; border-radius: 1rem; }
+    [aria-controls="terminal"]::after {
+      content: "click me";
+      position: absolute;
+      bottom: calc(100% + 5px);
+      left: 50%;
+      transform: translate(-50%, 4px);
+      padding: 4px 8px;
+      white-space: nowrap;
+      font: 0.8125rem/1.25 'Courier New', monospace;
+      color: #b3e4bc;
+      background: #0b1c19;
+      border: 1px solid #769681;
+      border-radius: 4px;
+      box-shadow: 2px 2px #0008;
+      pointer-events: none;
+      opacity: 0;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      [aria-controls="terminal"]::after { transition: opacity 150ms, transform 150ms; }
+    }
+    @media (hover: hover) {
+      [aria-controls="terminal"]:hover::after { opacity: 1; transform: translate(-50%, 0); }
+    }
+    [aria-controls="terminal"]:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
     @keyframes object-drift {
       0%, 100% { transform: translate(0, 0) rotate(-5deg); }
       50% { transform: translate(5px, -9px) rotate(5deg); }
